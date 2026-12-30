@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ArrowUpRight, Menu, X, ChevronDown } from "lucide-react";
 import { navLinks } from "./servicesMenuData";
+import { topBarLinks } from "./topBarData";
+import TopBar from "./TopBar";
 
 export default function Header() {
     const [hoveredLink, setHoveredLink] = useState(null);
@@ -48,11 +50,14 @@ export default function Header() {
 
     return (
         <>
+            <header className="fixed w-full z-50 top-0 left-0">
+            <TopBar visible={!isScrolled} />
             <nav
-                className={`fixed w-full z-50 top-0 left-1/2 -translate-x-1/2 backdrop-blur-md px-4 transition-all duration-300 ease-in-out ${
-                    isScrolled
-                        ? "py-3 bg-white/95 border-b border-slate-200/80 shadow-[0_2px_15px_rgba(0,0,0,0.03)]"
-                        : "py-5 bg-white/40 border-b border-slate-200/60 shadow-[0_2px_15px_rgba(0,0,0,0.02)]"
+                className={`w-full backdrop-blur-md px-4 py-4 transition-[background-color,border-color,box-shadow] duration-300 ease-in-out ${
+                    // Course pages have a dark photo at the top, so the bar stays solid there
+                    isScrolled || pathname.startsWith("/courses/")
+                        ? "bg-white/95 border-b border-slate-200/80 shadow-[0_2px_15px_rgba(0,0,0,0.03)]"
+                        : "bg-white/40 border-b border-slate-200/60 shadow-[0_2px_15px_rgba(0,0,0,0.02)]"
                 }`}
             >
                 <div className="flex items-center justify-between w-[92%] mx-auto">
@@ -63,7 +68,7 @@ export default function Header() {
                             width={900}
                             height={388}
                             priority
-                            className={`w-auto transition-all duration-300 ${isScrolled ? "h-10 md:h-11" : "h-11 md:h-14"}`}
+                            className="w-auto h-11 md:h-12"
                         />
                     </Link>
 
@@ -166,6 +171,7 @@ export default function Header() {
                     </button>
                 </div>
             </nav>
+            </header>
 
             {/* Mobile Off-Canvas Menu */}
             <AnimatePresence>
@@ -184,7 +190,7 @@ export default function Header() {
                             animate={{ x: 0 }}
                             exit={{ x: "100%" }}
                             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                            className="fixed top-0 right-0 z-50 h-full w-[80%] max-w-[360px] bg-white/95 border-l border-slate-200/80 flex flex-col p-6 overflow-y-auto"
+                            className="fixed top-0 right-0 z-50 h-full w-[80%] max-w-[360px] bg-[#f5f5f4] border-l border-slate-200/80 flex flex-col p-6 overflow-y-auto"
                         >
                             <div className="flex items-center justify-between pb-6 border-b border-slate-100">
                                 <span className="text-slate-900 font-bold tracking-widest">MENU</span>
@@ -245,6 +251,19 @@ export default function Header() {
                                         )}
                                     </div>
                                 ))}
+
+                                <div className="flex flex-col gap-1 pt-2">
+                                    {topBarLinks.map((link) => (
+                                        <Link
+                                            key={link.href}
+                                            href={link.href}
+                                            onClick={toggleMobileMenu}
+                                            className="py-1.5 text-[15px] font-medium text-slate-600 hover:text-[#f41f11]"
+                                        >
+                                            {link.name}
+                                        </Link>
+                                    ))}
+                                </div>
                             </div>
 
                             <div className="mt-auto">

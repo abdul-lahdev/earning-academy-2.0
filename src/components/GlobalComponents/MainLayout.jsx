@@ -16,7 +16,8 @@ export default function MainLayout({ children }) {
     return (
         <>
             <Header />
-            <main className="flex-1">
+            {/* pt-10 makes room for the TopBar */}
+            <main className="flex-1 pt-10">
                 {children}
             </main>
             <Footer />

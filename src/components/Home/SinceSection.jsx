@@ -11,7 +11,7 @@ const chapters = [
     dot: "bg-white",
   },
   {
-    label: "COVID",
+    label: "2020",
     text: "Training activities paused during the COVID period as the team focused on building Jetnetix Solutions.",
     labelColor: "text-white/45",
     line: "border-dashed border-white/35",
@@ -75,11 +75,17 @@ export default function SinceSection() {
                 <span
                   className={`absolute -left-[8px] top-2 lg:left-0 lg:-top-[8px] w-3.5 h-3.5 rounded-full ${chapter.dot}`}
                 />
-                <h3
-                  className={`text-[40px] lg:text-[56px] font-black tracking-[-0.03em] leading-none ${chapter.labelColor}`}
-                >
-                  {chapter.label}
-                </h3>
+                <div className="flex items-end gap-2">
+                  <h3
+                    className={`text-[40px] lg:text-[56px] font-black tracking-[-0.03em] leading-none ${chapter.labelColor}`}
+                  >
+                    {chapter.label}
+                  </h3>
+                  {chapter.label === "2020" && (
+                    <span className="text-white/45">( COVID )</span>
+                  )}
+                </div>
+
                 <p className="mt-4 text-[16px] sm:text-[17px] text-slate-300 leading-[1.7] max-w-md">
                   {chapter.text}
                 </p>

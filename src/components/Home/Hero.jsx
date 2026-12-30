@@ -26,7 +26,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative min-h-screen pt-36 pb-24 flex items-center bg-[#f7f7f8] overflow-hidden">
+    <section className="relative min-h-[calc(100vh-2.5rem)] pt-36 pb-24 flex items-center bg-[#f7f7f8] overflow-hidden">
       {/* Background photo in a right-hand panel, so the whole scene stays in view */}
       <div className="absolute inset-y-0 right-0 w-full lg:w-[72%] pointer-events-none select-none">
         <Image

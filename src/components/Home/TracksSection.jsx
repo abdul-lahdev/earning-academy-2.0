@@ -3,8 +3,6 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { motion, MotionConfig } from "framer-motion";
 
-// Tracks with an `href` link to their course page.
-// Sales & AI has no course page yet: add its `href` once there is one.
 const tracks = [
   {
     name: "Code",
@@ -35,6 +33,7 @@ const tracks = [
   },
   {
     name: "Sales",
+    href: "/courses/sales-ai",
     trainings: [
       "B2B Prospecting & Lead Generation",
       "Freelancing Platforms & Multichannel Sales",

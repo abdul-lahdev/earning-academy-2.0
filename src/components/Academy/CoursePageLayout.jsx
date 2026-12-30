@@ -13,14 +13,17 @@ export default function CoursePageLayout({
     syllabus = [],
     tools = [],
     projects = [],
-    courseImage
+    courseImage,
+    hero, // replaces the default header below when given
+    children, // replaces the default syllabus block below when given
 }) {
     return (
-        <div className="bg-[#fafaf9] min-h-screen text-slate-800 pt-36 pb-0 relative overflow-hidden">
+        <div className={`bg-[#fafaf9] min-h-screen text-slate-800 pb-0 relative overflow-hidden ${hero ? "" : "pt-36"}`}>
             {/* Ambient Background Glow */}
             <div className="absolute top-[10%] left-[20%] w-[45%] aspect-square bg-[radial-gradient(circle_at_center,rgba(244,31,17,0.02)_0%,transparent_60%)] blur-[40px] pointer-events-none" />
 
             {/* Section 1: Light Header / Hero (Light Theme) */}
+            {hero ?? (
             <div className="w-[92%] md:w-[88%] mx-auto relative z-10 mb-20">
                 <Link
                     href="/"
@@ -83,8 +86,10 @@ export default function CoursePageLayout({
                     </div>
                 </div>
             </div>
+            )}
 
             {/* Section 2: Light Details / Syllabus (Light Theme using whiteGradientBackground.webp) */}
+            {children ?? (
             <div className="bg-[url(/images/whiteGradientBackground.webp)] bg-cover bg-center py-20 border-t border-slate-200">
                 <div className="w-[92%] md:w-[88%] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 text-[#120402]">
                     
@@ -132,7 +137,7 @@ export default function CoursePageLayout({
 
                         {/* Projects Built */}
                         <div className="bg-white/80 backdrop-blur-md border border-slate-200/60 rounded-2xl p-6 shadow-sm">
-                            <h3 className="text-lg font-bold text-[#120402] mb-4 border-b border-slate-100 pb-2">Projects You'll Build</h3>
+                            <h3 className="text-lg font-bold text-[#120402] mb-4 border-b border-slate-100 pb-2">Projects You&apos;ll Build</h3>
                             <ul className="space-y-3">
                                 {projects.map((proj, idx) => (
                                     <li key={idx} className="flex items-start gap-2.5">
@@ -148,6 +153,7 @@ export default function CoursePageLayout({
 
                 </div>
             </div>
+            )}
         </div>
     );
 }

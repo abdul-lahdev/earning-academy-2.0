@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import CoursePageLayout from "@/components/Academy/CoursePageLayout";
+import CourseHero from "@/components/Academy/CourseHero";
+import ModulesSection from "@/components/Academy/ModulesSection";
 import { courses, getCourse } from "@/components/Academy/coursesData";
 
 export function generateStaticParams() {
@@ -11,7 +13,7 @@ export async function generateMetadata({ params }) {
     const course = getCourse(slug);
     if (!course) return {};
     return {
-        title: `${course.name} (${course.subtitle}) | Jetnetix Academy`,
+        title: `${course.name} (${course.subtitle})`,
         description: course.shortDesc,
     };
 }
@@ -23,16 +25,12 @@ export default async function CoursePage({ params }) {
 
     return (
         <CoursePageLayout
-            title={course.name}
-            badge={course.subtitle}
-            courseImage={course.image}
-            duration={course.duration}
-            timing={course.timing}
-            level={course.level}
-            description={course.description}
+            hero={<CourseHero course={course} />}
             syllabus={course.syllabus}
             tools={course.tools}
             projects={course.projects}
-        />
+        >
+            {course.modules && <ModulesSection modules={course.modules} />}
+        </CoursePageLayout>
     );
 }

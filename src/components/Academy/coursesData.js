@@ -14,6 +14,66 @@ export const courses = [
         level: "Beginner to Advanced",
         shortDesc: "Build full stack web apps with React, Next.js and Node.js, and ship AI features into real products.",
         features: ["React & Next.js", "Node.js & Databases", "AI Integrations"],
+        // Client-approved copy for the top of the course page
+        hero: {
+            background: "/images/courses/web-programming.png",
+            title: "Learn to Build Websites, Applications & Digital Products.",
+            tagline: "Build digital products. Learn to develop solutions. Turn technology into opportunities.",
+            text: "Technology is changing how websites, applications and software products are built. But successful development requires more than knowing how to use AI tools. It requires understanding how things work, solving problems and turning ideas into functional digital solutions. At The Earning Academy, you'll develop practical web and software development skills, integrate AI into your workflow and understand how these skills apply to professional projects, freelancing and business.",
+        },
+        // Client-approved copy, one month each. Replaces the old syllabus block on the course page.
+        modules: [
+            {
+                name: "AI-Powered Web Design & Frontend Development",
+                description: "Learn how to turn ideas and visual concepts into responsive, functional website interfaces.",
+                outline: [
+                    "Introduction to the web and frontend development",
+                    "HTML fundamentals and website structure",
+                    "CSS, styling, layouts and responsive design",
+                    "JavaScript fundamentals and interactive elements",
+                    "Modern frontend development concepts",
+                    "Building responsive website interfaces",
+                    "Using AI for design assistance, coding support and debugging",
+                    "Practical website development exercises",
+                    "Portfolio-oriented website project",
+                ],
+                outcome: "Develop a responsive website interface and understand how to turn a design concept into a working frontend experience.",
+            },
+            {
+                name: "AI-Powered Web Development",
+                description: "Move beyond the visual interface and understand how functional websites and web applications work.",
+                outline: [
+                    "Introduction to backend development",
+                    "Server-side programming concepts",
+                    "Backend architecture and application structure",
+                    "Database fundamentals and data management",
+                    "Working with APIs and integrations",
+                    "User authentication and application logic",
+                    "Connecting frontend and backend systems",
+                    "AI-assisted development and debugging workflows",
+                    "Building functional web application features",
+                    "Practical application development project",
+                ],
+                outcome: "Build a functional web application with frontend, backend and database components.",
+            },
+            {
+                name: "AI-Powered Application & SaaS Development",
+                description: "Understand how modern applications and SaaS products are planned, developed and delivered.",
+                outline: [
+                    "Introduction to application and SaaS development",
+                    "Understanding SaaS products and business models",
+                    "Planning application features and user journeys",
+                    "User roles, permissions and authentication",
+                    "Database structures and application workflows",
+                    "API integrations and third-party services",
+                    "Building business application features",
+                    "AI-assisted application development",
+                    "Testing, deployment and production concepts",
+                    "Practical SaaS / application project",
+                ],
+                outcome: "Develop a functional application or SaaS product prototype that demonstrates your understanding of application development.",
+            },
+        ],
         description:
             "Go from your first line of code to deploying production-ready full stack applications. Learn modern JavaScript, React, Next.js, Node.js and databases, then use AI coding assistants and LLM APIs to build smarter apps faster — the way agencies work today.",
         syllabus: [
@@ -125,6 +185,43 @@ export const courses = [
             "Full SEO audit and keyword plan for a real website",
             "One-month social media strategy and content calendar",
             "Live Meta ad campaign with a results report",
+        ],
+    },
+    {
+        // Confirmed: module names, 3 months, 3 days a week, 2 hours per class.
+        // Draft, needs client approval: topics, tools, projects and level. Class days and times are not set yet.
+        slug: "sales-ai",
+        name: "Sales & AI",
+        subtitle: "Lead Generation, Freelancing & B2B Sales",
+        href: "/courses/sales-ai",
+        image: "/images/courses/digital-advertising.png",
+        duration: "3 Months",
+        timing: "3 days per week (2 hours per class)",
+        level: "Beginner to Intermediate",
+        shortDesc: "Learn to find leads, win work on freelancing platforms and close deals, and use AI to research, write and follow up.",
+        features: ["B2B Lead Generation", "Freelancing Platforms", "Proposals & Closing"],
+        description:
+            "Every skill needs someone who can sell it. Learn how to find the right prospects, start conversations across freelancing platforms, email and LinkedIn, and turn interest into signed work. Use AI to research companies, draft outreach and proposals, and automate follow-ups, while you stay in charge of the relationship.",
+        syllabus: [
+            {
+                week: "Month 1: B2B Prospecting & Lead Generation",
+                topic: "Ideal customer profiles, finding decision makers, building and cleaning lead lists, AI-assisted company research, and writing first messages.",
+            },
+            {
+                week: "Month 2: Freelancing Platforms & Multichannel Sales",
+                topic: "Upwork and Fiverr profiles, writing bids, LinkedIn and email outreach, follow-up sequences, and keeping track of every conversation.",
+            },
+            {
+                week: "Month 3: Sales Conversion, Proposals & Business Automation",
+                topic: "Discovery calls, handling objections, pricing, proposals, closing, CRM pipelines, and automating follow-ups and reports with AI.",
+            },
+        ],
+        tools: ["LinkedIn", "Upwork", "Fiverr", "CRM Software", "Google Sheets", "AI Writing Tools"],
+        projects: [
+            "Researched lead list for a real type of business",
+            "Freelancing profile with a set of tailored bids",
+            "Multichannel outreach sequence with follow-ups",
+            "Full client proposal with pricing and a CRM pipeline",
         ],
     },
 ];
