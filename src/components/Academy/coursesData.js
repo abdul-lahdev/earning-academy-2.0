@@ -21,6 +21,62 @@ export const courses = [
             tagline: "Build digital products. Learn to develop solutions. Turn technology into opportunities.",
             text: "Technology is changing how websites, applications and software products are built. But successful development requires more than knowing how to use AI tools. It requires understanding how things work, solving problems and turning ideas into functional digital solutions. At The Earning Academy, you'll develop practical web and software development skills, integrate AI into your workflow and understand how these skills apply to professional projects, freelancing and business.",
         },
+        // Client-approved copy for the closing application section
+        applyText:
+            "Interested in joining Code & AI? Tell us what interests you about learning web development, application development and AI-powered software development. Submit your application and our admissions team will contact you to discuss eligibility and upcoming batch details.",
+        // Client-approved copy for "Frequently Asked Questions"
+        faqs: [
+            {
+                q: "Do I need previous experience?",
+                a: "Entry requirements will be stated on the individual training page. The first module builds foundations; later modules may require prior knowledge.",
+            },
+            {
+                q: "Will I work on practical projects?",
+                a: "Practical exercises and project work are part of the learning approach. Each module has a practical outcome, with the complete track building broader development experience.",
+            },
+            {
+                q: "Will I learn how to use AI in this profession?",
+                a: "Yes. AI-assisted development is integrated into research, coding assistance, debugging and problem-solving. You'll also learn to understand and validate the code you use.",
+            },
+            {
+                q: "Are classes online?",
+                a: "No. All classes are conducted physically at The Earning Academy premises in Karachi. Online batches are not offered.",
+            },
+            {
+                q: "Does completing the training guarantee a job or clients?",
+                a: "No. The training develops professional skills and helps you understand career and business pathways. Employment and earning opportunities depend on individual performance and market conditions.",
+            },
+        ],
+        // Client-approved copy for "Who Should Consider This Training?"
+        audience: [
+            "Students and beginners interested in technology",
+            "Aspiring web developers",
+            "Designers moving into frontend work",
+            "Professionals upgrading development skills",
+            "Aspiring entrepreneurs interested in digital products",
+        ],
+        // Client-approved copy for "Where Can This Training Take You?"
+        opportunities: {
+            employment: [
+                "Frontend Developer",
+                "Junior Web Developer",
+                "Web Application Developer",
+                "Software Development Associate",
+            ],
+            freelancing: [
+                "Website development",
+                "Frontend development",
+                "Custom web applications",
+                "API integration",
+                "Website maintenance and improvements",
+            ],
+            business: [
+                "Independent web development services",
+                "Development agency",
+                "Local and international client work",
+                "Software products or SaaS ideas",
+            ],
+        },
         // Client-approved copy, one month each. Replaces the old syllabus block on the course page.
         modules: [
             {

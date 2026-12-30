@@ -18,7 +18,7 @@ export default function CoursePageLayout({
     children, // replaces the default syllabus block below when given
 }) {
     return (
-        <div className={`bg-[#fafaf9] min-h-screen text-slate-800 pb-0 relative overflow-hidden ${hero ? "" : "pt-36"}`}>
+        <div className={`bg-[#fafaf9] min-h-screen text-slate-800 pb-0 relative overflow-clip ${hero ? "" : "pt-36"}`}>
             {/* Ambient Background Glow */}
             <div className="absolute top-[10%] left-[20%] w-[45%] aspect-square bg-[radial-gradient(circle_at_center,rgba(244,31,17,0.02)_0%,transparent_60%)] blur-[40px] pointer-events-none" />
 

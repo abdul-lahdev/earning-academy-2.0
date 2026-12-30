@@ -11,12 +11,21 @@ const inputClass =
 
 const Optional = () => <span className="font-medium text-slate-500"> (optional)</span>;
 
-export default function ApplyForm({ slug, courseName }) {
+// `id` must be different for each form on the same page
+export default function ApplyForm({
+    slug,
+    courseName,
+    id = "apply",
+    title = "Apply Now",
+    note = "Our admissions team will get in touch with you.",
+    messageLabel = "Message",
+    wide = false,
+}) {
     const [data, setData] = useState(EMPTY);
     const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
 
     const field = (name) => ({
-        id: `apply-${name}`,
+        id: `${id}-${name}`,
         name,
         value: data[name],
         onChange: (e) => setData((d) => ({ ...d, [name]: e.target.value })),
@@ -62,17 +71,17 @@ export default function ApplyForm({ slug, courseName }) {
     }
 
     return (
-        <form id="apply" onSubmit={handleSubmit} className="scroll-mt-28 rounded-3xl bg-white p-6 sm:p-8 text-[#0f1424]">
-            <h2 className="text-[26px] sm:text-[28px] font-black tracking-[-0.03em] leading-tight">Apply Now</h2>
-            <p className="mt-1.5 text-[15px] text-slate-600">Our admissions team will get in touch with you.</p>
+        <form id={id} onSubmit={handleSubmit} className="scroll-mt-28 rounded-3xl bg-white p-6 sm:p-8 text-[#0f1424]">
+            <h2 className="text-[26px] sm:text-[28px] font-black tracking-[-0.03em] leading-tight">{title}</h2>
+            {note && <p className="mt-1.5 text-[15px] text-slate-600">{note}</p>}
 
-            <div className="mt-6 space-y-4">
+            <div className={`mt-6 grid gap-4 ${wide ? "sm:grid-cols-2" : ""}`}>
                 <div>
-                    <label htmlFor="apply-name" className={labelClass}>Full name</label>
+                    <label htmlFor={`${id}-name`} className={labelClass}>Full name</label>
                     <input {...field("name")} required maxLength={100} autoComplete="name" className={inputClass} />
                 </div>
                 <div>
-                    <label htmlFor="apply-phone" className={labelClass}>Phone number</label>
+                    <label htmlFor={`${id}-phone`} className={labelClass}>Phone number</label>
                     <input
                         {...field("phone")}
                         required
@@ -86,13 +95,13 @@ export default function ApplyForm({ slug, courseName }) {
                         className={inputClass}
                     />
                 </div>
-                <div>
-                    <label htmlFor="apply-email" className={labelClass}>Email<Optional /></label>
+                <div className={wide ? "sm:col-span-2" : ""}>
+                    <label htmlFor={`${id}-email`} className={labelClass}>Email<Optional /></label>
                     <input {...field("email")} type="email" maxLength={150} autoComplete="email" className={inputClass} />
                 </div>
-                <div>
-                    <label htmlFor="apply-message" className={labelClass}>Message<Optional /></label>
-                    <textarea {...field("message")} rows={2} maxLength={2000} className={`${inputClass} resize-none`} />
+                <div className={wide ? "sm:col-span-2" : ""}>
+                    <label htmlFor={`${id}-message`} className={labelClass}>{messageLabel}<Optional /></label>
+                    <textarea {...field("message")} rows={wide ? 4 : 2} maxLength={2000} className={`${inputClass} resize-none`} />
                 </div>
                 {/* Trap for spam bots, hidden from people */}
                 <input {...field("website")} type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
