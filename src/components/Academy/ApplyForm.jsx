@@ -3,7 +3,18 @@ import { useState } from "react";
 import { ArrowUpRight, CheckCircle2, MessageCircle } from "lucide-react";
 
 const WHATSAPP = "923432881398";
-const EMPTY = { name: "", phone: "", email: "", message: "", website: "" };
+const EMPTY = {
+    name: "",
+    phone: "",
+    email: "",
+    age: "",
+    background: "",
+    experience: "",
+    message: "",
+    availability: "",
+    website: "",
+};
+const EXPERIENCE = ["No experience", "Basic knowledge", "Some experience"];
 
 const labelClass = "block mb-1.5 text-[14px] font-bold text-[#0f1424]";
 const inputClass =
@@ -11,7 +22,8 @@ const inputClass =
 
 const Optional = () => <span className="font-medium text-slate-500"> (optional)</span>;
 
-// `id` must be different for each form on the same page
+// `id` must be different for each form on the same page.
+// `full` shows the complete application form; without it, only the short version.
 export default function ApplyForm({
     slug,
     courseName,
@@ -19,7 +31,7 @@ export default function ApplyForm({
     title = "Apply Now",
     note = "Our admissions team will get in touch with you.",
     messageLabel = "Message",
-    wide = false,
+    full = false,
 }) {
     const [data, setData] = useState(EMPTY);
     const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
@@ -49,9 +61,13 @@ export default function ApplyForm({
     const whatsappText = [
         `Hi, I want to apply for ${courseName} training.`,
         `Name: ${data.name}`,
-        `Phone: ${data.phone}`,
+        `${full ? "WhatsApp" : "Phone"}: ${data.phone}`,
         data.email && `Email: ${data.email}`,
-        data.message && `Message: ${data.message}`,
+        data.age && `Age: ${data.age}`,
+        data.background && `Education / background: ${data.background}`,
+        data.experience && `Previous experience: ${data.experience}`,
+        data.message && `${messageLabel.replace(/\?$/, "")}: ${data.message}`,
+        data.availability && `Preferred batch / availability: ${data.availability}`,
     ]
         .filter(Boolean)
         .join("\n");
@@ -75,13 +91,13 @@ export default function ApplyForm({
             <h2 className="text-[26px] sm:text-[28px] font-black tracking-[-0.03em] leading-tight">{title}</h2>
             {note && <p className="mt-1.5 text-[15px] text-slate-600">{note}</p>}
 
-            <div className={`mt-6 grid gap-4 ${wide ? "sm:grid-cols-2" : ""}`}>
+            <div className={`mt-6 grid gap-4 ${full ? "sm:grid-cols-2" : ""}`}>
                 <div>
-                    <label htmlFor={`${id}-name`} className={labelClass}>Full name</label>
+                    <label htmlFor={`${id}-name`} className={labelClass}>Full Name</label>
                     <input {...field("name")} required maxLength={100} autoComplete="name" className={inputClass} />
                 </div>
                 <div>
-                    <label htmlFor={`${id}-phone`} className={labelClass}>Phone number</label>
+                    <label htmlFor={`${id}-phone`} className={labelClass}>{full ? "WhatsApp Number" : "Phone Number"}</label>
                     <input
                         {...field("phone")}
                         required
@@ -95,14 +111,70 @@ export default function ApplyForm({
                         className={inputClass}
                     />
                 </div>
-                <div className={wide ? "sm:col-span-2" : ""}>
-                    <label htmlFor={`${id}-email`} className={labelClass}>Email<Optional /></label>
-                    <input {...field("email")} type="email" maxLength={150} autoComplete="email" className={inputClass} />
+                <div>
+                    <label htmlFor={`${id}-email`} className={labelClass}>Email Address{!full && <Optional />}</label>
+                    <input {...field("email")} required={full} type="email" maxLength={150} autoComplete="email" className={inputClass} />
                 </div>
-                <div className={wide ? "sm:col-span-2" : ""}>
-                    <label htmlFor={`${id}-message`} className={labelClass}>{messageLabel}<Optional /></label>
-                    <textarea {...field("message")} rows={wide ? 4 : 2} maxLength={2000} className={`${inputClass} resize-none`} />
+                {full && (
+                    <>
+                        <div>
+                            <label htmlFor={`${id}-age`} className={labelClass}>Age</label>
+                            <input
+                                {...field("age")}
+                                required
+                                inputMode="numeric"
+                                maxLength={2}
+                                pattern="[1-9][0-9]"
+                                title="Enter your age in years, for example 21"
+                                className={inputClass}
+                            />
+                        </div>
+                        <div className="sm:col-span-2">
+                            <label htmlFor={`${id}-background`} className={labelClass}>
+                                Current Education / Professional Background
+                            </label>
+                            <input {...field("background")} required maxLength={300} className={inputClass} />
+                        </div>
+                        <fieldset className="sm:col-span-2">
+                            <legend className={labelClass}>Previous experience in this field?</legend>
+                            <div className="flex flex-wrap gap-2">
+                                {EXPERIENCE.map((option) => (
+                                    <label
+                                        key={option}
+                                        className="relative px-4 py-2.5 rounded-xl border border-slate-300 text-[15px] font-semibold text-slate-600 cursor-pointer transition-colors duration-200 hover:border-slate-500 has-checked:border-[#dc1a0e] has-checked:bg-[#dc1a0e] has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-[#dc1a0e]/40 has-focus-visible:ring-offset-2"
+                                    >
+                                        <input
+                                            {...field("experience")}
+                                            id={undefined}
+                                            type="radio"
+                                            required
+                                            value={option}
+                                            checked={data.experience === option}
+                                            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                                        />
+                                        {option}
+                                    </label>
+                                ))}
+                            </div>
+                        </fieldset>
+                    </>
+                )}
+                <div className={full ? "sm:col-span-2" : ""}>
+                    <label htmlFor={`${id}-message`} className={labelClass}>{messageLabel}{!full && <Optional />}</label>
+                    <textarea {...field("message")} required={full} rows={full ? 3 : 2} maxLength={2000} className={`${inputClass} resize-none`} />
                 </div>
+                {full && (
+                    <div className="sm:col-span-2">
+                        <label htmlFor={`${id}-availability`} className={labelClass}>Preferred batch / availability</label>
+                        <input
+                            {...field("availability")}
+                            required
+                            maxLength={200}
+                            placeholder="Days and times that suit you"
+                            className={inputClass}
+                        />
+                    </div>
+                )}
                 {/* Trap for spam bots, hidden from people */}
                 <input {...field("website")} type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             </div>

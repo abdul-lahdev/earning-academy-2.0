@@ -24,6 +24,13 @@ export async function POST(request) {
     const phone = clean(body?.phone, 30);
     const email = clean(body?.email, 150);
     const message = clean(body?.message, 2000);
+    // Only the full application form sends these
+    const extras = [
+        ["Age", clean(body?.age, 3)],
+        ["Education / background", clean(body?.background, 300)],
+        ["Previous experience", clean(body?.experience, 50)],
+        ["Preferred batch / availability", clean(body?.availability, 200)],
+    ].filter(([, value]) => value);
 
     const phoneOk = /^[+()\d\s-]+$/.test(phone) && phone.replace(/\D/g, "").length >= 10;
     const emailOk = !email || /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email);
@@ -57,6 +64,7 @@ export async function POST(request) {
                 `Name: ${name}`,
                 `Phone: ${phone}`,
                 `Email: ${email || "Not given"}`,
+                ...extras.map(([label, value]) => `${label}: ${value}`),
                 "",
                 message || "No message",
             ].join("\n"),

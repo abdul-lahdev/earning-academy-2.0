@@ -6,8 +6,8 @@ export default function ApplySection({ course }) {
     return (
         <MotionConfig reducedMotion="user">
             <section className="bg-[#dc1a0e] text-white py-20 lg:py-28">
-                <div className="w-[92%] md:w-[90%] mx-auto grid lg:grid-cols-[1fr_1.05fr] gap-x-14 xl:gap-x-24 gap-y-12 items-center">
-                    <div>
+                <div className="w-[92%] md:w-[90%] mx-auto grid lg:grid-cols-[1fr_1.05fr] gap-x-14 xl:gap-x-24 gap-y-12 items-start">
+                    <div className="lg:sticky lg:top-32">
                         <h2 className="text-balance text-[40px] sm:text-[56px] lg:text-[52px] xl:text-[68px] 2xl:text-[80px] font-black tracking-[-0.04em] leading-[1.03]">
                             Apply for {course.name} Training
                         </h2>
@@ -31,8 +31,8 @@ export default function ApplySection({ course }) {
                             courseName={course.name}
                             title="Application Form"
                             note=""
-                            messageLabel={`What interests you about ${course.name}?`}
-                            wide
+                            messageLabel={`Why are you interested in ${course.name}?`}
+                            full
                         />
                     </motion.div>
                 </div>
