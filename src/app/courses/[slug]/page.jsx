@@ -40,7 +40,7 @@ export default async function CoursePage({ params }) {
         >
             {course.modules && (
                 <>
-                    <ModulesSection modules={course.modules} />
+                    <ModulesSection modules={course.modules} slug={course.slug} />
                     <PillarsSection />
                     <IndustrySection />
                     <PracticalSection />
