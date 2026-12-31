@@ -63,10 +63,10 @@ export default function Header() {
                 <div className="flex items-center justify-between w-[92%] mx-auto">
                     <Link href="/">
                         <Image
-                            src="/logo/earning-academy-logo.webp"
+                            src="/logo/earning-academy-logo-2.webp"
                             alt="Earning Academy"
-                            width={900}
-                            height={388}
+                            width={1000}
+                            height={427}
                             priority
                             className="w-auto h-11 md:h-12"
                         />

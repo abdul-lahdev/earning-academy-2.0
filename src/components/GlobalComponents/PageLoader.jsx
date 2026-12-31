@@ -65,10 +65,10 @@ export default function PageLoader() {
                             className="flex flex-col items-center gap-6"
                         >
                             <Image
-                                src="/logo/earning-academy-logo.webp"
+                                src="/logo/earning-academy-logo-2.webp"
                                 alt="Earning Academy"
-                                width={900}
-                                height={388}
+                                width={1000}
+                                height={427}
                                 priority
                                 className="h-20 sm:h-24 w-auto"
                             />

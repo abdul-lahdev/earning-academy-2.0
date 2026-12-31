@@ -41,10 +41,10 @@ export default function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="inline-block">
               <Image
-                src="/logo/earning-academy-logo.webp"
+                src="/logo/earning-academy-logo-2.webp"
                 alt="The Earning Academy home"
-                width={900}
-                height={388}
+                width={1000}
+                height={427}
                 className="h-16 sm:h-20 w-auto"
               />
             </Link>

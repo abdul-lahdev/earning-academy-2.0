@@ -30,7 +30,7 @@ export default function Hero() {
       {/* Background photo in a right-hand panel, so the whole scene stays in view */}
       <div className="absolute inset-y-0 right-0 w-full lg:w-[72%] pointer-events-none select-none">
         <Image
-          src="/jetnetixAcademyHero.png"
+          src="/EarningAcademyHeroFinal.png"
           alt=""
           fill
           priority

@@ -9,7 +9,7 @@ export default function CourseHero({ course }) {
 
   return (
     // The top margin is the navbar's height, so the dark photo starts below it
-    <section className="relative mt-[77px] md:mt-[89px] bg-[#0f1424] text-white overflow-hidden">
+    <section className="relative mt-19.25 md:mt-22.25 bg-[#0f1424] text-white overflow-hidden">
       <Image
         src={hero?.background ?? course.image}
         alt=""

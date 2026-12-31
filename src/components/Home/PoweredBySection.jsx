@@ -4,10 +4,10 @@ import { motion, MotionConfig } from "framer-motion";
 
 const brands = [
   {
-    logo: "/logo/earning-academy-logo.webp",
+    logo: "/logo/earning-academy-logo-2.webp",
     alt: "Earning Academy",
-    width: 900,
-    height: 388,
+    width: 1000,
+    height: 427,
     logoClass: "h-14 xl:h-16",
     line: "The Earning Academy develops talent.",
   },

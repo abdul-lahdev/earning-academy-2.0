@@ -135,7 +135,7 @@ export default async function BlogPostPage({ params }) {
                 "@type": "Organization",
                 name: "Jetnetix Academy",
                 url: SITE_URL,
-                logo: { "@type": "ImageObject", url: `${SITE_URL}/logo/earning-academy-logo.png` },
+                logo: { "@type": "ImageObject", url: `${SITE_URL}/logo/earning-academy-logo-2.png` },
             },
             mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
         },
